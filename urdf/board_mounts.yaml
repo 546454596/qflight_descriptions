@@ -55,6 +55,9 @@ vehicles:
   helmet:
     xyz: 0.07 0.0 0.07
     rpy: 3.1415926535 0.785398163397 0
+  starling:
+    xyz: 0.01353 0.0 -0.01690
+    rpy: 0 0 0
 boards:
   # These numbers represent the location of the imu w.r.t. the center top of the tray
   # The center is defined as the geometric centor of the 4 mounting holes
@@ -70,4 +73,9 @@ boards:
   sdf_pro:
     xyz: -0.01424 -0.0150 -0.00314
     rpy: 0 3.1415926535 0
-
+  sdf_pro_imu1_old:
+    xyz: 0.03815 0.0152 -0.00314
+    rpy: 0 0 -1.570796327
+  sdf_pro_imu1:
+    xyz: 0.03815 0.0152 -0.00314
+    rpy: 0 0 -1.570796327
