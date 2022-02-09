@@ -45,6 +45,7 @@ board_mnt_file = rospy.get_param("~board_mounts")
 imu_is_root_tf= rospy.get_param("~imu_is_root_tf")
 board= rospy.get_param("~board")
 vehicle= rospy.get_param("~vehicle")
+mav_name= rospy.get_param("~mav_name")
 
 if vehicle == "none":
   rospy.loginfo("Vehicle set to 'none', not publishing base_link -> imu")
@@ -72,8 +73,8 @@ if(imu_is_root_tf):
   board_xyz = t.translation_from_matrix(board_tf_inv)
   board_quat = t.quaternion_from_matrix(board_tf_inv)
 
-  baselink_board.header.frame_id = "flight_board_center"
-  baselink_board.child_frame_id = "base_link"
+  baselink_board.header.frame_id = '/' + mav_name + '/flight_board_center'
+  baselink_board.child_frame_id = '/' + mav_name + '/base_link'
 
 
   imu_tf_mat = t.concatenate_matrices(t.translation_matrix(imu_xyz),
@@ -82,15 +83,15 @@ if(imu_is_root_tf):
   imu_xyz = t.translation_from_matrix(imu_tf_inv)
   imu_quat = t.quaternion_from_matrix(imu_tf_inv)
 
-  board_imu.header.frame_id = "imu"
-  board_imu.child_frame_id = "flight_board_center"
+  board_imu.header.frame_id = '/' + mav_name + '/imu'
+  board_imu.child_frame_id = '/' + mav_name + '/flight_board_center'
 
 else:
-  baselink_board.header.frame_id = "base_link"
-  baselink_board.child_frame_id = "flight_board_center"
+  baselink_board.header.frame_id =  '/' + mav_name + '/base_link'
+  baselink_board.child_frame_id = '/' + mav_name + '/flight_board_center'
 
-  board_imu.header.frame_id = "flight_board_center"
-  board_imu.child_frame_id = "imu"
+  board_imu.header.frame_id = '/' + mav_name + '/flight_board_center'
+  board_imu.child_frame_id = '/' + mav_name + '/imu'
 
 baselink_board.header.stamp = rospy.Time.now()
 baselink_board.transform.translation.x = board_xyz[0]
